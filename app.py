@@ -52,7 +52,31 @@ create_students_table()
 # -----------------------------
 @app.route("/")
 def home():
-    return render_template("index.html", username="Guest")
+
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+
+    # Total Students
+    cursor.execute("SELECT COUNT(*) FROM students")
+    total_students = cursor.fetchone()[0]
+
+    # Total Users
+    cursor.execute("SELECT COUNT(*) FROM users")
+    total_users = cursor.fetchone()[0]
+
+    # Total Courses
+    cursor.execute("SELECT COUNT(DISTINCT course) FROM students")
+    total_courses = cursor.fetchone()[0]
+
+    conn.close()
+
+    return render_template(
+        "index.html",
+        username="Guest",
+        total_students=total_students,
+        total_users=total_users,
+        total_courses=total_courses
+    )
 
 
 # -----------------------------
