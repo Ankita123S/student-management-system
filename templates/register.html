@@ -2,39 +2,46 @@
 <html>
 
 <head>
-    <title>Registration Page</title>
+    <title>Register</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <h1>Registration Form</h1>
+<div class="container">
+
+    <h1>User Registration</h1>
 
     <form method="POST">
 
         <label>Full Name</label><br>
-        <input type="text" name="fullname" placeholder="Enter Your Name"><br><br>
+        <input type="text" name="fullname" placeholder="Enter Full Name" required>
 
         <label>Email</label><br>
-        <input type="email" name="email" placeholder="Enter Your Email"><br><br>
+        <input type="email" name="email" placeholder="Enter Email" required>
 
         <label>Password</label><br>
-        <input type="password" name="password" placeholder="Enter Password"><br><br>
-
-        <label>Confirm Password</label><br>
-        <input type="password" name="confirm_password" placeholder="Confirm Password"><br><br>
+        <input type="password" name="password" placeholder="Enter Password" required>
 
         <button type="submit">Register</button>
-        <button type="reset">Reset</button>
 
     </form>
 
+    <br>
+
     <p>Already have an account?</p>
-    <a href="/login">Login Here</a>
+
+    <a href="/login">
+        <button>Login</button>
+    </a>
 
     <br><br>
 
-    <a href="/">Go to Home</a>
+    <a href="/">
+        <button>Home</button>
+    </a>
+
+</div>
 
 </body>
 

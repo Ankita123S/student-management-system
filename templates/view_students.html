@@ -2,57 +2,68 @@
 <html>
 
 <head>
-    <title>Student List</title>
+    <title>View Students</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-<h1>Student List</h1>
+<div class="container">
 
-<table border="1">
+    <h1>Student List</h1>
 
-<tr>
-    <th>ID</th>
-    <th>Name</th>
-    <th>Course</th>
-    <th>Age</th>
-    <th>Action</th>
-</tr>
+    <table>
 
-{% for student in students %}
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Age</th>
+            <th>Action</th>
+        </tr>
 
-<tr>
-    <td>{{ student[0] }}</td>
-    <td>{{ student[1] }}</td>
-    <td>{{ student[2] }}</td>
-    <td>{{ student[3] }}</td>
+        {% for student in students %}
 
- <td>
+        <tr>
 
-    <a href="/edit-student/{{ student[0] }}">
-        <button>Edit</button>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+
+            <td>
+
+                <a href="/edit-student/{{ student[0] }}">
+                    <button>Edit</button>
+                </a>
+
+                <br><br>
+
+                <a href="/delete-student/{{ student[0] }}">
+                    <button>Delete</button>
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/add-student">
+        <button>Add Student</button>
     </a>
 
     <br><br>
 
-    <a href="/delete-student/{{ student[0] }}">
-        <button>Delete</button>
+    <a href="/">
+        <button>Home</button>
     </a>
 
-</td>
-
-</tr>
-
-{% endfor %}
-
-</table>
-
-<br>
-
-<a href="/">
-    <button>Home</button>
-</a>
+</div>
 
 </body>
 

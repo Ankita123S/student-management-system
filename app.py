@@ -3,7 +3,9 @@ import sqlite3
 
 app = Flask(__name__)
 
-# -------------------- Create Users Table --------------------
+# -----------------------------
+# Create Users Table
+# -----------------------------
 def create_users_table():
     conn = sqlite3.connect("users.db")
     cursor = conn.cursor()
@@ -21,7 +23,9 @@ def create_users_table():
     conn.close()
 
 
-# -------------------- Create Students Table --------------------
+# -----------------------------
+# Create Students Table
+# -----------------------------
 def create_students_table():
     conn = sqlite3.connect("users.db")
     cursor = conn.cursor()
@@ -43,13 +47,17 @@ create_users_table()
 create_students_table()
 
 
-# -------------------- Home --------------------
+# -----------------------------
+# Home Page
+# -----------------------------
 @app.route("/")
 def home():
     return render_template("index.html", username="Guest")
 
 
-# -------------------- Login --------------------
+# -----------------------------
+# Login
+# -----------------------------
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
@@ -72,16 +80,18 @@ def login():
 
         if user:
             return render_template("index.html", username=username)
-        else:
-            return """
-            <h2>Invalid Username or Password</h2>
-            <a href="/login">Try Again</a>
-            """
+
+        return """
+        <h2>Invalid Username or Password</h2>
+        <a href="/login">Try Again</a>
+        """
 
     return render_template("login.html")
 
 
-# -------------------- Register --------------------
+# -----------------------------
+# Register
+# -----------------------------
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
@@ -108,9 +118,9 @@ def register():
         """
 
     return render_template("register.html")
-
-
-# -------------------- Add Student --------------------
+# -----------------------------
+# Add Student
+# -----------------------------
 @app.route("/add-student", methods=["GET", "POST"])
 def add_student():
 
@@ -124,7 +134,7 @@ def add_student():
         cursor = conn.cursor()
 
         cursor.execute(
-            "INSERT INTO students(name,course,age) VALUES(?,?,?)",
+            "INSERT INTO students(name, course, age) VALUES (?, ?, ?)",
             (name, course, age)
         )
 
@@ -141,7 +151,9 @@ def add_student():
     return render_template("add_student.html")
 
 
-# -------------------- View Students --------------------
+# -----------------------------
+# View Students
+# -----------------------------
 @app.route("/students")
 def students():
 
@@ -149,7 +161,6 @@ def students():
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM students")
-
     students = cursor.fetchall()
 
     conn.close()
@@ -157,7 +168,9 @@ def students():
     return render_template("view_students.html", students=students)
 
 
-# -------------------- Edit Student --------------------
+# -----------------------------
+# Edit Student
+# -----------------------------
 @app.route("/edit-student/<int:id>", methods=["GET", "POST"])
 def edit_student(id):
 
@@ -191,7 +204,9 @@ def edit_student(id):
     return render_template("edit_student.html", student=student)
 
 
-# -------------------- Delete Student --------------------
+# -----------------------------
+# Delete Student
+# -----------------------------
 @app.route("/delete-student/<int:id>")
 def delete_student(id):
 
@@ -209,15 +224,16 @@ def delete_student(id):
     """
 
 
-# -------------------- Users API --------------------
+# -----------------------------
+# Users API
+# -----------------------------
 @app.route("/api/users")
 def api_users():
 
     conn = sqlite3.connect("users.db")
     cursor = conn.cursor()
 
-    cursor.execute("SELECT fullname,email FROM users")
-
+    cursor.execute("SELECT fullname, email FROM users")
     users = cursor.fetchall()
 
     conn.close()
@@ -233,12 +249,16 @@ def api_users():
     return data
 
 
-# -------------------- Logout --------------------
+# -----------------------------
+# Logout
+# -----------------------------
 @app.route("/logout")
 def logout():
     return render_template("index.html", username="Guest")
 
 
-# -------------------- Run Application --------------------
+# -----------------------------
+# Run Application
+# -----------------------------
 if __name__ == "__main__":
     app.run(debug=True)

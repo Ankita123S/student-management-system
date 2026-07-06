@@ -2,32 +2,43 @@
 <html>
 
 <head>
-    <title>Login Page</title>
+    <title>Login</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
+
+<div class="container">
 
     <h1>Login</h1>
 
     <form method="POST">
 
         <label>Username</label><br>
-        <input type="text" name="username" placeholder="Enter Username"><br><br>
+        <input type="text" name="username" placeholder="Enter Username" required>
 
         <label>Password</label><br>
-        <input type="password" name="password" placeholder="Enter Password"><br><br>
+        <input type="password" name="password" placeholder="Enter Password" required>
 
         <button type="submit">Login</button>
 
     </form>
 
+    <br>
+
     <p>Don't have an account?</p>
-    <a href="/register">Register Here</a>
+
+    <a href="/register">
+        <button>Register</button>
+    </a>
 
     <br><br>
 
-    <a href="/">Go to Home</a>
+    <a href="/">
+        <button>Home</button>
+    </a>
+
+</div>
 
 </body>
 

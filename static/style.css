@@ -1,63 +1,89 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    text-align: center;
-    margin: 0;
-    padding: 20px;
+body{
+    margin:0;
+    padding:0;
+    background:#f4f6f9;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
-h1 {
-    color: #333;
+.container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
 }
 
-h2 {
-    color: #444;
+h1{
+    text-align:center;
+    color:#0d6efd;
+    margin-bottom:30px;
 }
 
-form {
-    background: white;
-    width: 350px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px gray;
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
 }
 
-input {
-    width: 90%;
-    padding: 10px;
-    margin: 8px 0;
+button{
+    background:#0d6efd;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
 }
 
-button {
-    padding: 10px 20px;
-    background-color: royalblue;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+button:hover{
+    background:#084298;
 }
 
-button:hover {
-    background-color: darkblue;
+a{
+    text-decoration:none;
 }
 
-table {
-    margin: auto;
-    border-collapse: collapse;
-    background: white;
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
 }
 
-table, th, td {
-    border: 1px solid black;
-    padding: 10px;
+table,th,td{
+    border:1px solid #ddd;
 }
 
-th {
-    background-color: royalblue;
-    color: white;
+th{
+    background:#0d6efd;
+    color:white;
 }
 
-a {
-    text-decoration: none;
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+.navbar{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.success{
+    color:green;
+    text-align:center;
+    font-weight:bold;
+}
+
+.error{
+    color:red;
+    text-align:center;
+    font-weight:bold;
 }
